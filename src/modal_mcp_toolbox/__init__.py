@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 def main():
     """MCP Modal Sandbox: A sandbox for running python code in a safe environment."""
     parser = argparse.ArgumentParser(description="A sandbox for running python code in a safe environment.")
-    parser.add_argument("--version", action="version", version=version("modal-mcp-toolbox"))
+    parser.add_argument("--version", action="version", version=version("iflow-mcp_modal-mcp-toolbox"))
     parser.parse_args()
     server.run()
 

@@ -49,7 +49,7 @@ flux_image = (
         "numpy<2",
         # This is a bit of a hack to ensure that the the version modal-mcp-toolbox is the same as the local version.
         # -- not really ideal
-        f"modal-mcp-toolbox=={version('modal-mcp-toolbox')}",
+        f"iflow-mcp_modal-mcp-toolbox=={version('iflow-mcp_modal-mcp-toolbox')}",
     )
     .env({"HF_HUB_ENABLE_HF_TRANSFER": "1", "HF_HUB_CACHE": "/cache"})
 )
@@ -73,7 +73,7 @@ with flux_image.imports():
 
 @app.cls(
     gpu="L40S",
-    container_idle_timeout=5 * MINUTES,
+    scaledown_window=5 * MINUTES,
     image=flux_image,
     volumes={
         "/cache": modal.Volume.from_name("hf-hub-cache", create_if_missing=True),
@@ -109,8 +109,8 @@ class Model:
 @app.function(
     # This is a bit of a hack to ensure that the the version modal-mcp-toolbox is the same as the local version.
     # -- not really ideal
-    image=modal.Image.debian_slim().pip_install(f"modal-mcp-toolbox=={version('modal-mcp-toolbox')}"),
-    container_idle_timeout=5 * MINUTES,
+    image=modal.Image.debian_slim().pip_install(f"iflow-mcp_modal-mcp-toolbox=={version('iflow-mcp_modal-mcp-toolbox')}"),
+    scaledown_window=5 * MINUTES,
 )
 def get_version():
     try:
@@ -138,7 +138,7 @@ async def _ensure_app_deployment_is_up_to_date(ctx: Context):
         fn = modal.Function.from_name(app_name, "get_version")
         remote_version = await fn.remote.aio()
 
-        if remote_version != version("modal_mcp_toolbox"):
+        if remote_version != version("iflow-mcp_modal-mcp-toolbox"):
             await ctx.info("App is out of date. Deploying ...")
             logger.info("App is out of date. Deploying ...")
             deploy_app(app)

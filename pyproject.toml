@@ -1,5 +1,5 @@
 [project]
-name = "modal-mcp-toolbox"
+name = "iflow-mcp_modal-mcp-toolbox"
 version = "0.1.12"
 description = "A collection of Model Context Protocol (MCP) tools for Modal"
 readme = "README.md"
@@ -32,6 +32,9 @@ ignore = []
 
 [project.scripts]
 modal-mcp-toolbox = "modal_mcp_toolbox:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/modal_mcp_toolbox"]
 
 [build-system]
 requires = ["hatchling"]
